@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التحسين - السنة الخامسة ابتدائي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --turquoise: #1abc9c;
+            --red: #e74c3c;
+            --white: #ffffff;
+            --green: #2ecc71;
+            --dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f4f9f9;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            padding-bottom: 80px; /* مساحة لزر العودة العائم */
+        }
+
+        /* شريط التنقل وروابط الوصول السريع */
+        header {
+            background-color: var(--turquoise);
+            color: var(--white);
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--red);
+        }
+
+        .container {
+            max-width: 1000px; /* زيادة العرض لاستيعاب البطاقات الثلاث */
+            margin: 20px auto;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- تصميم قسم الأستاذ الجديد بالكامل --- */
+        .profile-section-new {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        .profile-header-new {
+            margin-bottom: 30px;
+        }
+
+        .profile-img-new {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--turquoise);
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-header-new h2 {
+            margin: 15px 0 5px 0;
+            color: var(--dark);
+            font-size: 1.8rem;
+        }
+
+        /* حاوية البطاقات الثلاث */
+        .bio-cards-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap; /* للتجاوب مع الهاتف */
+        }
+
+ /* التصميم المطور للبطاقة (الحجم الصغير الافتراضي) */
+        .bio-card {
+            flex: 1;
+            min-width: 280px;
+            height: 150px; /* تحديد ارتفاع صغير ثابت */
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1); /* انتقال ناعم جداً */
+            text-align: right;
+            position: relative;
+            overflow: hidden; /* إخفاء المحتوى الزائد */
+            border: 1px solid rgba(0,0,0,0.03);
+            cursor: pointer;
+        }
+
+        /* حالة البطاقة عند مرور المؤشر (التمدد) */
+        .bio-card:hover {
+            height: 400px; /* الارتفاع الذي تظهر فيه البطاقة كاملة */
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            animation: vibrate 0.3s linear 1; /* اهتزاز مرة واحدة عند الفتح لجذب الانتباه */
+            z-index: 10; /* لتظهر فوق العناصر الأخرى أثناء التمدد */
+        }
+
+        /* تجميل ظهور النص الداخلي */
+        .card-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.7; /* نص شفاف قليلاً وهي مغلقة */
+            transition: opacity 0.4s ease;
+        }
+
+        .bio-card:hover .card-content {
+            opacity: 1; /* نص واضح تماماً عند الفتح */
+        }
+
+        /* إضافة لمسة "المزيد..." في أسفل البطاقة وهي مغلقة */
+        .bio-card::after {
+            content: "إظهار المزيد...";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: inherit;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .french-card::after { content: "Voir plus..."; right: auto; left: 20px; }
+        .english-card::after { content: "Read more..."; right: auto; left: 20px; }
+
+        .bio-card:hover::after {
+            opacity: 0; /* تختفي كلمة المزيد عند فتح البطاقة */
+        }
+
+        /* تعريف حركة الاهتزاز الخفيفة */
+        @keyframes vibrate {
+            0% { transform: translate(0); }
+            20% { transform: translate(-1px, 1px); }
+            40% { transform: translate(-1px, -1px); }
+            60% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+
+        /* ألوان البطاقات وعناوينها */
+        .card-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid;
+            display: inline-block;
+        }
+
+        .card-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* البطاقة العربية - لون أخضر - خط نسخ */
+        .arabic-card {
+            background-color: #e8f5e9; /* Light Green 50 */
+        }
+        .arabic-card .card-title {
+            color: #2e7d32; /* Green 800 */
+            border-color: #2e7d32;
+        }
+        .arabic-card .card-content {
+            font-family: 'Amiri', serif; /* تطبيق خط النسخ */
+            font-size: 1.1rem; /* زيادة الحجم قليلا لتناسب الخط */
+            color: #1b5e20; /* Green 900 */
+        }
+
+        /* البطاقة الإنجليزية - لون أزرق فاتح */
+        .english-card {
+            background-color: #e3f2fd; /* Blue 50 */
+            text-align: left; /* لترتيب اللغة الإنجليزية */
+            direction: ltr;
+        }
+        .english-card .card-title {
+            color: #1565c0; /* Blue 800 */
+            border-color: #1565c0;
+        }
+        .english-card .card-content {
+            color: #0d47a1; /* Blue 900 */
+        }
+        /* --- نهاية قسم الأستاذ الجديد --- */
+
+        /* شبكة المواد */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .subject-btn {
+            background-color: var(--white);
+            border: 2px solid var(--turquoise);
+            color: var(--turquoise);
+            padding: 15px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .subject-btn:hover {
+            background-color: var(--turquoise);
+            color: var(--white);
+        }
+
+        /* قسم الاختبار والعداد */
+        #quiz-section {
+            display: none;
+            padding: 20px;
+            border: 2px solid var(--green);
+            border-radius: 8px;
+        }
+
+        .quiz-progress-container {
+            background-color: #fdf2f2;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px dashed #ccc;
+        }
+
+        #progress-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--red);
+            transition: color 0.3s ease;
+        }
+
+        .completed-progress {
+            color: var(--green) !important;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: right;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover {
+            background-color: var(--green);
+            color: var(--white);
+            border-color: var(--green);
+        }
+
+        /* التذييل والتواصل */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .contact-links a {
+            color: var(--green);
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-links a:hover {
+            color: var(--red);
+        }
+
+        .score-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--red);
+            text-align: center;
+        }
+
+        /* زر العودة العائم */
+        #back-to-main {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--red);
+            color: var(--white);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none; /* مخفي افتراضياً */
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        #back-to-main:hover {
+            background-color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        /* التجاوب مع الهاتف */
+        @media (max-width: 768px) {
+            .bio-cards-container {
+                flex-direction: column; /* بطاقات عمودية */
+            }
+            .bio-card {
+                width: 100%;
+                min-width: unset;
+            }
+        }
+
+        /* تصميم التذييل الجديد */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 5px solid var(--turquoise);
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--turquoise);
+        }
+
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        /* تأثيرات الألوان عند المرور (Hover) */
+        .social-item:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .facebook:hover { background-color: #1877F2; }
+        .youtube:hover { background-color: #FF0000; }
+        .tiktok:hover { background-color: #000000; box-shadow: 2px 2px #ff0050, -2px -2px #00f2ea; }
+        .whatsapp:hover { background-color: #25D366; }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #bdc3c7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        /* نافذة الترحيب */
+        .welcome-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px); /* تعتيم الخلفية */
+        }
+
+        .welcome-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 4px solid var(--turquoise);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: bounceIn 0.8s ease, pulseLight 2s infinite; /* حركتان: دخول ونبض */
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pulseLight {
+            0% { box-shadow: 0 0 0 0 rgba(26, 188, 156, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(26, 188, 156, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 188, 156, 0); }
+        }
+
+        .welcome-box h2 {
+            color: var(--red);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .welcome-box p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--dark);
+        }
+
+        .start-btn {
+            background-color: var(--turquoise);
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            background-color: var(--dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+<div id="welcome-modal" class="welcome-overlay">
+        <div class="welcome-box">
+            <div style="font-size: 4rem; margin-bottom: 10px;">👋</div>
+            <h2>مرحباً بك يا بطل!</h2>
+            <p>أهلاً بك في منصتك التعليمية الخاصة بالسنة الخامسة ابتدائي. أنا أستاذك، وسأرافقك في هذه الرحلة الممتعة لتراجع دروسك وتختبر ذكاءك في كل المواد.</p>
+            <p><strong>هل أنت مستعد للتحدي؟</strong></p>
+            <button class="start-btn" onclick="document.getElementById('welcome-modal').style.display='none'">هيا لنبدأ! 🚀</button>
+        </div>
+    </div>
+    <header id="home">
+        <h1>منصة التحسين - السنة الخامسة ابتدائي</h1>
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#subjects">المواد الدراسية</a>
+            <a href="#contact">تواصل معي</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <section class="profile-section-new">
+            <div class="profile-header-new">
+                <img src="https://a.calameoassets.com/4801259/picture.jpg?_u=160524001843" alt="صورة الأستاذ" class="profile-img-new">
+                <h2>الأستاذ: محمد سعد عيسوس</h2>
+            </div>
+
+            <div class="bio-cards-container">
+                <div class="bio-card arabic-card">
+                    <div class="card-title">عن مسيرتي</div>
+                    <div class="card-content">
+                        أستاذ متخصص في التعليم الابتدائي بالجزائر، بخبرة تمتد لسنوات في مرافقة تلاميذ السنة الخامسة نحو النجاح والتفوق. شغفي يكمن في تبسيط المناهج الدراسية وتحويل التعليم من مجرد تلقين إلى تجربة تفاعلية رقمية ممتعة.
+                        <br><br>
+                        أؤمن أن التلميذ الجزائري يمتلك قدرات هائلة، ومن واجبي أن أوفر له أفضل الوسائل التعليمية، سواء عبر المشاريع الورقية أو المنصات الرقمية.
+                    </div>
+                </div>
+
+                <div class="bio-card english-card">
+                    <div class="card-title">My Journey</div>
+                    <div class="card-content">
+                        A specialized primary school teacher in Algeria with years of experience guiding 5th-grade students toward academic excellence. My passion lies in simplifying the curriculum and transforming education into a fun, interactive digital experience.
+                        <br><br>
+                        My mission is to provide students with the best learning tools—physical or digital—to foster a love for learning and success.
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="subjects">
+            <h2 style="text-align: center; color: var(--turquoise);">اختر المادة لتبدأ الاختبار</h2>
+            <div class="subjects-grid">
+                <button class="subject-btn" onclick="startQuiz('arabic')">اللغة العربية</button>
+                <button class="subject-btn" onclick="startQuiz('math')">الرياضيات</button>
+                <button class="subject-btn" onclick="startQuiz('french')">اللغة الفرنسية</button>
+                <button class="subject-btn" onclick="startQuiz('english')">اللغة الإنجليزية</button>
+                <button class="subject-btn" onclick="startQuiz('islamic')">تربية إسلامية</button>
+                <button class="subject-btn" onclick="startQuiz('civic')">تربية مدنية</button>
+                <button class="subject-btn" onclick="startQuiz('scientific')">تربية علمية</button>
+                <button class="subject-btn" onclick="startQuiz('history')">التاريخ</button>
+                <button class="subject-btn" onclick="startQuiz('geography')">الجغرافيا</button>
+            </div>
+        </section>
+
+        <section id="quiz-section">
+            <h3 id="subject-title" style="color: var(--red); text-align: center;"></h3>
+            
+            <div class="quiz-progress-container">
+                <span id="progress-text">جاري تحضير الأسئلة...</span>
+            </div>
+
+            <div id="quiz-content">
+                <div class="question" id="question-text"></div>
+                <div class="options-grid" id="options-container"></div>
+            </div>
+            <div id="result-container" style="display: none;">
+                <p class="score-text" id="score-text"></p>
+                <button class="subject-btn" onclick="resetQuiz()" style="width: 100%; margin-top: 15px; background-color: var(--green); color: white;">عودة لاختيار المواد</button>
+            </div>
+        </section>
+    </div>
+
+<footer id="contact">
+        <div class="footer-title">تواصل مع الأستاذ مباشرة</div>
+        
+        <div class="social-container">
+            <a href="https://www.facebook.com/prmrelfahham/" class="social-item facebook" title="فيسبوك" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@madsadai" class="social-item youtube" title="يوتيوب" target="_blank">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@sadaissousm" class="social-item tiktok" title="تيك توك" target="_blank">
+                <i class="fab fa-tiktok"></i>
+            </a>
+
+            <a href="https://wa.me/213772578809" class="social-item whatsapp" title="واتساب" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+
+        <div class="copyright">
+            <p>جميع الحقوق محفوظة &copy; 2026 - منصة التحسين التعليمية</p>
+            <p style="font-size: 0.7rem; margin-top: 5px;">صمم خصيصاً لدعم تلاميذ السنة الخامسة ابتدائي في الجزائر</p>
+        </div>
+    </footer>
+
+    <button id="back-to-main" onclick="resetQuiz()">العودة للرئيسية ↩️</button>
+
+    <script>
+        function closeWelcome() {
+            const modal = document.getElementById('welcome-modal');
+            modal.style.transition = "opacity 0.5s ease";
+            modal.style.opacity = "0";
+            setTimeout(() => {
+                modal.style.display = "none";
+            }, 500);
+        }
+        // بنك الأسئلة (المجموعة التي قمنا بإعدادها سابقاً)
+        const quizData = {
+            arabic: [
+                { q: "ما هو إعراب كلمة 'الشمسُ' في جملة: أشرقت الشمسُ؟", options: ["مبتدأ مرفوع", "فاعل مرفوع", "مفعول به منصوب"], answer: 1 },
+                { q: "استخرج فعلا مزيدا من الأفعال التالية:", options: ["كَتَبَ", "اسْتَخْرَجَ", "دَرَسَ"], answer: 1 },
+                { q: "ما هو إعراب كلمة 'المعلمونَ' في جملة: دخل المعلمونَ القسم؟", options: ["مبتدأ مرفوع بالواو", "فاعل مرفوع بالواو", "خبر مرفوع بالواو"], answer: 1 },
+                { q: "سبب كتابة التاء مفتوحة في كلمة 'بِنْت' هو:", options: ["لأنها فعل", "لأنها جمع مؤنث سالم", "لأنها اسم ثلاثي ساكن الوسط"], answer: 2 },
+                { q: "عين الفعل المعتل الأجوف من بين الأفعال التالية:", options: ["وَجَدَ", "قَالَ", "رَمَى"], answer: 1 },
+                { q: "ما هو إعراب كلمة 'الجوَّ' في جملة: إنّ الجوَّ جميلٌ؟", options: ["اسم إنّ منصوب", "خبر إنّ مرفوع", "مفعول به منصوب"], answer: 0 },
+                { q: "حدد جمع التكسير في الكلمات التالية:", options: ["فلاحون", "أشجار", "معلمات"], answer: 1 },
+                { q: "سبب كتابة الهمزة على الواو في كلمة 'مُؤْمن' هو:", options: ["لأنها ساكنة وما قبلها مضموم", "لأنها مضمومة وما قبلها ساكن", "لأنها مفتوحة وما قبلها مضموم"], answer: 0 },
+                { q: "حول الجملة إلى المثنى: 'العامل المخلص محبوب'.", options: ["العاملان المخلصان محبوبان", "العمال المخلصون محبوبون", "العاملتان المخلصتان محبوبتان"], answer: 0 },
+                { q: "إعراب كلمة 'الشجرةِ' في جملة: غصنُ الشجرةِ مكسورٌ:", options: ["صفة مجرورة", "مضاف إليه مجرور", "اسم مجرور"], answer: 1 },
+                { q: "أي من هذه الأفعال يعتبر فعلاً مزيداً؟", options: ["كَتَبَ", "عَلِمَ", "انْتَصَرَ"], answer: 2 },
+                { q: "ما نوع الهمزة في كلمة 'اِسْتِقْبَال'؟", options: ["همزة قطع", "همزة وصل", "همزة متطرفة"], answer: 1 }
+            ],
+            math: [
+                { q: "ما هي القاعدة لحساب مساحة المستطيل؟", options: ["الطول + العرض", "الضلع × الضلع", "الطول × العرض"], answer: 2 },
+                { q: "ما هو محيط مربع طول ضلعه 5 سم؟", options: ["20 سم", "25 سم", "15 سم"], answer: 0 },
+                { q: "اكتب العدد 75/100 على شكل عدد عشري:", options: ["7.5", "0.075", "0.75"], answer: 2 },
+                { q: "اشترى أحمد 3 أقلام بـ 45 دج. كم يبلغ ثمن 6 أقلام؟", options: ["60 دج", "90 دج", "120 دج"], answer: 1 },
+                { q: "حول 1.5 كيلوغرام إلى الغرام:", options: ["150 غ", "1500 غ", "15 غ"], answer: 1 },
+                { q: "ما هي مساحة مستطيل طوله 8 م وعرضه 4 م؟", options: ["12 م²", "32 م²", "24 م²"], answer: 1 },
+                { q: "العدد الذي يمثل 4 أعشار و5 أجزاء من مئة هو:", options: ["4.5", "0.45", "45"], answer: 1 },
+                { q: "زاوية قياسها 90 درجة هي زاوية:", options: ["حادة", "منفرجة", "قائمة"], answer: 2 },
+                { q: "نتيجة العملية 12.5 × 10 هي:", options: ["1.25", "125", "1250"], answer: 1 },
+                { q: "نسمي المستقيمين اللذين لا يلتقيان أبداً بـ:", options: ["المستقيمان المتعامدان", "المستقيمان المتقاطعان", "المستقيمان المتوازيان"], answer: 2 },
+                { q: "ما هو نصف العدد 450؟", options: ["225", "250", "215"], answer: 0 }
+            ],
+            french: [
+                { q: "Complétez : Je _____ à l'école.", options: ["va", "vas", "vais"], answer: 2 },
+                { q: "Choisissez la bonne conjugaison : Nous (finir) nos devoirs.", options: ["finissons", "finit", "finissent"], answer: 0 },
+                { q: "Quel est le pluriel de 'un journal' ?", options: ["des journals", "des journaux", "des journals"], answer: 1 },
+                { q: "Trouvez le synonyme de 'grand' :", options: ["petit", "vaste", "mince"], answer: 1 },
+                { q: "Complétez : Demain, je (manger) une pomme.", options: ["mange", "mangera", "mangerai"], answer: 2 },
+                { q: "Le contraire de 'heureux' est :", options: ["joyeux", "triste", "rapide"], answer: 1 },
+                { q: "Choisissez le sujet : 'L'élève révise ses leçons.'", options: ["révise", "ses leçons", "L'élève"], answer: 2 },
+                { q: "Comment écrit-on 20 en lettres ?", options: ["vint", "vingt", "vigt"], answer: 1 },
+                { q: "Le féminin de 'un directeur' est :", options: ["une directrice", "une directeur", "une direction"], answer: 0 },
+                { q: "Complétez : (Est / Et) - Il ____ intelligent ____ poli.", options: ["et / est", "est / et", "est / est"], answer: 1 },
+                { q: "Quel est l'adjectif qualificatif : 'La fleur est rouge' ?", options: ["La", "fleur", "rouge"], answer: 2 }
+            ],
+            english: [
+                { q: "Choose the correct pronoun: ___ is my mother.", options: ["He", "She", "It"], answer: 1 },
+                { q: "What is the color of the Algerian flag?", options: ["Blue and White", "Green, White and Red", "Yellow and Black"], answer: 1 },
+                { q: "Complete: Hello, my name ___ Amina.", options: ["is", "are", "am"], answer: 0 },
+                { q: "Which number is 'Twelve'?", options: ["2", "12", "20"], answer: 1 },
+                { q: "I have two ____.", options: ["eye", "eyes", "eyess"], answer: 1 },
+                { q: "What is the opposite of 'Happy'?", options: ["Sad", "Big", "Good"], answer: 0 },
+                { q: "Complete: I ____ to school every day.", options: ["goes", "go", "going"], answer: 1 },
+                { q: "Friday is a ____.", options: ["Month", "Day", "Season"], answer: 1 },
+                { q: "Which one is a school object?", options: ["Apple", "Pen", "Cat"], answer: 1 },
+                { q: "My father's brother is my ____.", options: ["Aunt", "Brother", "Uncle"], answer: 2 }
+            ],
+            islamic: [
+                { q: "ما هي أطول سورة في القرآن الكريم؟", options: ["سورة البقرة", "سورة آل عمران", "سورة النساء"], answer: 0 },
+                { q: "أول ركن من أركان الإيمان هو:", options: ["الإيمان بالكتب", "الإيمان بالله", "الإيمان بالملائكة"], answer: 1 },
+                { q: "من هو النبي الملقب بـ 'خليل الله'؟", options: ["سيدنا عيسى", "سيدنا إبراهيم", "سيدنا موسى"], answer: 1 },
+                { q: "كم عدد الخلفاء الراشدين؟", options: ["3 خلفاء", "5 خلفاء", "4 خلفاء"], answer: 2 }
+            ],
+            civic: [
+                { q: "ما هو الرقم الأخضر للحماية المدنية؟", options: ["14", "17", "1548"], answer: 0 },
+                { q: "متى نحتفل بيوم العلم في الجزائر؟", options: ["16 أفريل", "1 نوفمبر", "5 جويلية"], answer: 0 },
+                { q: "المؤسسة التي تقدم خدمات البريد والاتصالات هي:", options: ["المستشفى", "بريد الجزائر", "المدرسة"], answer: 1 },
+                { q: "تعتبر حرية التعبير من:", options: ["الواجبات", "الحقوق", "الممنوعات"], answer: 1 }
+            ],
+            scientific: [
+                { q: "ما هو الغاز الذي نتنفسه؟", options: ["ثاني أكسيد الكربون", "الأكسجين", "الآزوت"], answer: 1 },
+                { q: "أي من هذه الأجهزة يُستخدم لقياس درجة الحرارة؟", options: ["الميزان", "المحرار", "البوصلة"], answer: 1 },
+                { q: "أين يتم امتصاص الأغذية المهضومة؟", options: ["في المعدة", "في الأمعاء الدقيقة", "في الفم"], answer: 1 },
+                { q: "العضو المسؤول عن ضخ الدم في الجسم هو:", options: ["الرئتان", "المخ", "القلب"], answer: 2 }
+            ],
+            history: [
+                { q: "متى اندلعت الثورة التحريرية الكبرى؟", options: ["1954", "1962", "1945"], answer: 0 },
+                { q: "من هو بطل المقاومة في الغرب الجزائري؟", options: ["الأمير عبد القادر", "أحمد باي", "فاطمة نسومر"], answer: 0 },
+                { q: "متى استقلت الجزائر؟", options: ["1954", "1962", "1945"], answer: 1 },
+                { q: "اندلعت الثورة التحريرية في شهر:", options: ["نوفمبر", "جويلية", "مارس"], answer: 0 }
+            ],
+            geography: [
+                { q: "ما هي عاصمة الجزائر؟", options: ["وهران", "قسنطينة", "الجزائر العاصمة"], answer: 2 },
+                { q: "يحد الجزائر من الشمال:", options: ["البحر الأبيض المتوسط", "تونس", "الصحراء الكبرى"], answer: 0 },
+                { q: "أكبر ولاية في الجزائر من حيث المساحة هي:", options: ["تمنراست", "الجزائر", "وهران"], answer: 0 },
+                { q: "يتميز المناخ في شمال الجزائر بأنه:", options: ["صحراوي", "مداري", "متوسطي"], answer: 2 }
+            ]
+        };
+
+        const subjectNames = {
+            arabic: "اللغة العربية", math: "الرياضيات", french: "اللغة الفرنسية", english: "اللغة الإنجليزية",
+            islamic: "التربية الإسلامية", civic: "التربية المدنية", scientific: "التربية العلمية",
+            history: "التاريخ", geography: "الجغرافيا"
+        };
+
+        let currentSubject = '';
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function startQuiz(subject) {
+            currentSubject = subject;
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            // إخفاء الرئيسية وإظهار الاختبار
+            document.getElementById('home').style.display = 'none';
+            document.querySelector('.profile-section-new').style.display = 'none';
+            document.getElementById('subjects').style.display = 'none';
+            
+            document.getElementById('quiz-section').style.display = 'block';
+            document.getElementById('quiz-content').style.display = 'block';
+            document.getElementById('result-container').style.display = 'none';
+            document.getElementById('subject-title').innerText = "اختبار: " + subjectNames[subject];
+            
+            // إظهار زر العودة العائم
+            document.getElementById('back-to-main').style.display = 'block';
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const quiz = quizData[currentSubject];
+            const progressText = document.getElementById('progress-text');
+            
+            if (currentQuestionIndex < quiz.length) {
+                // تحديث العداد
+                progressText.innerText = `السؤال رقم: ${currentQuestionIndex + 1} من أصل ${quiz.length}`;
+                progressText.classList.remove('completed-progress'); 
+
+                const qData = quiz[currentQuestionIndex];
+                document.getElementById('question-text').innerText = (currentQuestionIndex + 1) + ". " + qData.q;
+                
+                const optionsContainer = document.getElementById('options-container');
+                optionsContainer.innerHTML = '';
+                
+                qData.options.forEach((opt, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => checkAnswer(index);
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                showResult();
+            }
+        }
+
+        function checkAnswer(selectedIndex) {
+            const correctIndex = quizData[currentSubject][currentQuestionIndex].answer;
+            if (selectedIndex === correctIndex) {
+                score++;
+            }
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showResult() {
+            const quiz = quizData[currentSubject];
+            const progressText = document.getElementById('progress-text');
+            
+            // تحديث العداد للأخضر عند الاكتمال
+            progressText.innerText = `✅ اكتملت جميع الأسئلة: ${quiz.length} / ${quiz.length}`;
+            progressText.classList.add('completed-progress'); 
+
+            document.getElementById('quiz-content').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+            const total = quiz.length;
+            document.getElementById('score-text').innerText = `لقد أنهيت الاختبار! نتيجتك هي: ${score} من ${total}`;
+        }
+
+        function resetQuiz() {
+            // إعادة إظهار كل شيء وإخفاء الاختبار
+            document.getElementById('home').style.display = 'block';
+            document.querySelector('.profile-section-new').style.display = 'block';
+            document.getElementById('subjects').style.display = 'block';
+            
+            document.getElementById('quiz-section').style.display = 'none';
+            
+            // إخفاء زر العودة العائم
+            document.getElementById('back-to-main').style.display = 'none';
+            
+            window.scrollTo(0,0); // الصعود لأعلى الصفحة
+            }
+    </script>
+</body>
+</html>
